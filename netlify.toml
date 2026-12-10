@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# /api/github och /api/summary går till serverless-funktionerna.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Alla andra adresser får index.html, och routern i webbläsaren tar över.
+# Filer som finns, till exempel JavaScript och CSS, skickas som vanligt.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
